@@ -1,80 +1,44 @@
+document.getElementById("contactForm").addEventListener("submit", function(e){
 
-document.getElementById("registrationForm").addEventListener("submit", function(e){
+e.preventDefault();
 
-    e.preventDefault();
+document.getElementById("nameError").innerHTML="";
+document.getElementById("emailError").innerHTML="";
+document.getElementById("subjectError").innerHTML="";
+document.getElementById("messageError").innerHTML="";
 
-    document.querySelectorAll(".error").forEach(function(item){
-        item.innerHTML="";
-    });
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let subject=document.getElementById("subject").value.trim();
+let message=document.getElementById("message").value.trim();
 
-    document.getElementById("successMessage").innerHTML="";
+let valid=true;
 
-    let valid=true;
+if(name===""){
+document.getElementById("nameError").innerHTML="Name is required";
+valid=false;
+}
 
-    let name=document.getElementById("name").value.trim();
-    let roll=document.getElementById("roll").value.trim();
-    let email=document.getElementById("email").value.trim();
-    let mobile=document.getElementById("mobile").value.trim();
-    let password=document.getElementById("password").value;
-    let confirm=document.getElementById("confirmPassword").value;
-    let department=document.getElementById("department").value;
-    let dob=document.getElementById("dob").value;
+let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    let gender=document.querySelector('input[name="gender"]:checked');
+if(!emailPattern.test(email)){
+document.getElementById("emailError").innerHTML="Enter valid email";
+valid=false;
+}
 
-    if(name===""){
-        document.getElementById("nameError").innerHTML="Full Name is required";
-        valid=false;
-    }
+if(subject.length<5){
+document.getElementById("subjectError").innerHTML="Minimum 5 characters";
+valid=false;
+}
 
-    let rollPattern=/^[A-Za-z0-9]+$/;
+if(message.length<20){
+document.getElementById("messageError").innerHTML="Minimum 20 characters";
+valid=false;
+}
 
-    if(!rollPattern.test(roll)){
-        document.getElementById("rollError").innerHTML="Only letters and numbers allowed";
-        valid=false;
-    }
-
-    let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-
-    if(!emailPattern.test(email)){
-        document.getElementById("emailError").innerHTML="Invalid Email";
-        valid=false;
-    }
-
-    let mobilePattern=/^[0-9]{10}$/;
-
-    if(!mobilePattern.test(mobile)){
-        document.getElementById("mobileError").innerHTML="Enter 10 digit mobile number";
-        valid=false;
-    }
-
-    if(password.length<8){
-        document.getElementById("passwordError").innerHTML="Minimum 8 characters";
-        valid=false;
-    }
-
-    if(password!==confirm){
-        document.getElementById("confirmPasswordError").innerHTML="Passwords do not match";
-        valid=false;
-    }
-
-    if(!gender){
-        document.getElementById("genderError").innerHTML="Select Gender";
-        valid=false;
-    }
-
-    if(department===""){
-        document.getElementById("departmentError").innerHTML="Select Department";
-        valid=false;
-    }
-
-    if(dob===""){
-        document.getElementById("dobError").innerHTML="Select Date of Birth";
-        valid=false;
-    }
-
-    if(valid){
-        document.getElementById("successMessage").innerHTML="Registration Successful!";
-    }
+if(valid){
+alert("Message Sent Successfully");
+document.getElementById("contactForm").reset();
+}
 
 });
